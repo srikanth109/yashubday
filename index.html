@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Yashu 🎂</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+h1{
+font-size:55px;
+color:#ff0055;
+margin-top:40px;
+}
+
+h2{
+color:#ff0055;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.balloon{
+position:fixed;
+bottom:-150px;
+font-size:40px;
+animation:float 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+.note{
+background:white;
+padding:20px;
+border-radius:20px;
+margin:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+font-size:18px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+padding:15px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+}
+
+.btn{
+background:#ff0055;
+color:white;
+}
+
+.btn:hover{
+background:#d60047;
+}
+
+#letter{
+display:none;
+font-size:20px;
+margin-top:20px;
+}
+
+.gift{
+font-size:70px;
+cursor:pointer;
+}
+
+#surprise{
+display:none;
+font-size:24px;
+margin-top:20px;
+color:#d1004b;
+}
+
+.countdown{
+font-size:22px;
+margin-top:15px;
+}
+
+#compliment{
+font-size:20px;
+margin-top:15px;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+footer{
+margin:40px;
+opacity:0.7;
+}
+
+#cake{
+font-size:120px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#cake:hover{
+transform:scale(1.2);
+}
+
+#cakeText{
+font-size:22px;
+margin-top:10px;
+color:#ff0055;
+}
+
+#candleCake{
+font-size:120px;
+margin:20px;
+}
+
+#wishMessage{
+font-size:24px;
+margin-top:15px;
+color:#ff0055;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b4e3e14f4.mp3?filename=romantic-background-11289.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<!-- Balloons -->
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:25%;animation-delay:2s">🎈</div>
+<div class="balloon" style="left:40%;animation-delay:4s">🎈</div>
+<div class="balloon" style="left:60%;animation-delay:1s">🎈</div>
+<div class="balloon" style="left:80%;animation-delay:3s">🎈</div>
+
+<div class="container hero">
+
+<h1>Happy Birthday Yashu 🎂</h1>
+
+<p>Today is not just another day…  
+it's the day someone very special came into this world 💖</p>
+
+<div class="countdown" id="countdown"></div>
+
+</div>
+
+<div class="container">
+
+<h2>Birthday Wishes 💌</h2>
+
+<div class="note">May your smile shine brighter than the candles on your cake 🎂</div>
+
+<div class="note">You make the world a little happier just by being in it 🌸</div>
+
+<div class="note">I hope today brings you laughter, love and beautiful memories ✨</div>
+
+<div class="note">May this year surprise you with wonderful moments 💖</div>
+
+</div>
+
+<div class="container">
+
+<h2>Your Beautiful Moments 📸</h2>
+
+<div class="gallery">
+
+<img src="yashu1.jpg">
+<img src="yashu2.jpg">
+<img src="yashu3.jpg">
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>A Special Message 🎧</h2>
+
+<audio controls>
+<source src="yashu-voice.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<div class="container">
+
+<h2>A Little Birthday Letter 💌</h2>
+
+<button class="btn" onclick="showLetter()">Open your letter</button>
+
+<div id="letter">
+Yashu,  
+I just wanted to wish you a day filled with happiness, laughter and everything that makes you smile.  
+You deserve all the beautiful things life has to offer.  
+Happy Birthday Cutie 🎂💖
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>Your Birthday Gift 🎁</h2>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div id="surprise">
+💌 Surprise!
+
+If I could gift you anything in the world,
+I would gift you all my days,
+all my smiles,
+and every moment of my future.
+
+Happy Birthday my favourite person ❤️
+</div>
+
+</div>
+
+<!-- EXTRA FEATURE BUTTONS -->
+
+<div class="container">
+
+<button onclick="celebrate()" class="btn">🎆 Celebrate Her Birthday</button>
+
+<button onclick="showCompliment()">✨ Why You Are Amazing</button>
+
+<div id="compliment"></div>
+
+</div>
+
+<div class="container">
+
+<h2>Let’s Cut the Birthday Cake 🎂</h2>
+
+<div id="cakeBox">
+
+<div id="cake" onclick="cutCake()">🎂</div>
+
+<p id="cakeText">Click the cake to cut it 🎉</p>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>Make a Birthday Wish 🎂</h2>
+
+<div id="candleCake">🎂🕯️🕯️🕯️</div>
+
+<button class="btn" onclick="blowCandles()">Blow the Candles</button>
+
+<div id="wishMessage"></div>
+
+</div>
+
+<footer>
+Made with ❤️ specially for Yashu
+</footer>
+
+<script>
+
+/* Floating Hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(20+Math.random()*20)+"px"
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),5000)
+
+},500)
+
+
+/* Compliment Generator */
+
+const compliments=[
+
+"Because your smile fixes my worst days ❤️",
+"Because you make ordinary moments magical ✨",
+"Because you are the most adorable human ever 🥰",
+"Because my world feels brighter with you 🌎",
+"Because talking to you is my favourite part of the day 💌",
+"Because you make my heart feel at home 💖",
+"Because you are simply unforgettable 💫"
+
+]
+
+function showCompliment(){
+
+let random=compliments[Math.floor(Math.random()*compliments.length)]
+
+document.getElementById("compliment").innerText=random
+
+}
+
+
+/* Confetti Explosion */
+
+const canvas=document.getElementById("confetti")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let pieces=[]
+
+function celebrate(){
+
+for(let i=0;i<200;i++){
+
+pieces.push({
+x:canvas.width/2,
+y:canvas.height/2,
+size:Math.random()*10+5,
+speedX:(Math.random()-0.5)*10,
+speedY:(Math.random()-0.5)*10,
+})
+
+}
+
+animateConfetti()
+
+}
+
+function animateConfetti(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+pieces.forEach(p=>{
+
+p.x+=p.speedX
+p.y+=p.speedY
+p.speedY+=0.1
+
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)"
+
+ctx.fillRect(p.x,p.y,p.size,p.size)
+
+})
+
+requestAnimationFrame(animateConfetti)
+
+}
+
+
+/* Existing Functions */
+
+function showLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+function openGift(){
+document.getElementById("surprise").style.display="block";
+alert("🎉 Happy Birthday Yashu 🎂");
+}
+
+function updateCountdown(){
+const now=new Date();
+const midnight=new Date();
+midnight.setHours(24,0,0,0);
+const diff=midnight-now;
+
+const h=Math.floor(diff/1000/60/60);
+const m=Math.floor(diff/1000/60)%60;
+const s=Math.floor(diff/1000)%60;
+
+document.getElementById("countdown").innerHTML=
+"Time left of your special day: "+h+"h "+m+"m "+s+"s";
+}
+
+setInterval(updateCountdown,1000);
+
+function cutCake(){
+
+document.getElementById("cake").innerHTML="🍰"
+
+document.getElementById("cakeText").innerHTML=
+"Yayyy! Cake is cut! Happy Birthday Yashu 🎉💖"
+
+celebrate()
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💖"
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),5000)
+
+}
+
+}
+function blowCandles(){
+
+document.getElementById("candleCake").innerHTML="🎂💨";
+
+document.getElementById("wishMessage").innerHTML =
+"Make a wish Cutie ✨💖";
+
+celebrate();   // confetti explosion
+
+// extra floating hearts
+for(let i=0;i<15;i++){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
